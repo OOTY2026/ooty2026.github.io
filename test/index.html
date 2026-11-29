@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OOTY 2026 得点表示（試験用）</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #a816e0; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="app" title="OOTY 2026 得点表示"></iframe>
+  <script>
+    // 得点表示（Google Apps Script）のURL。デプロイを作り直してURLが変わったときだけ書き換える
+    var APP_URL = "https://script.google.com/macros/s/AKfycbxeXYk8ojBpxDGiDWg6ThE_jgu4gCvwl27BYVlSRopPZIK-HV4o-PKGWBIlV87uY7LP/exec";
+
+    // このページのURLの ?room=RoomA / ?page=roster をそのまま中の得点表示に渡す
+    var q = new URLSearchParams(location.search);
+    var room = q.get("room");
+    var page = q.get("page");
+    var p = new URLSearchParams();
+    if (room && /^Room[A-E]$/.test(room)) p.set("room", room);
+    else if (page === "roster") p.set("page", "roster");
+    var s = p.toString();
+    document.getElementById("app").src = APP_URL + (s ? "?" + s : "");
+    document.title = (room ? room + " 得点表示" : page === "roster" ? "移動案内名簿" : "OOTY 2026 得点表示") + "（試験用）";
+  </script>
+</body>
+</html>
